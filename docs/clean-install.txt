@@ -1,0 +1,39 @@
+
+added 99 packages in 18s
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+
+> vic-platform-hostinger@5.0.0 build
+> node tools/build.js
+
+
+  dist/public/assets/index-TVETG5OM.js                         211.1kb
+  dist/public/assets/inter-latin-wght-normal-XMYEQF5K.woff2     48.1kb
+  dist/public/assets/chunk-YUMUAAOT.js                          39.2kb
+  dist/public/assets/manrope-latin-wght-normal-BKTOD4L5.woff2   23.0kb
+  dist/public/assets/sections-GXITWAJD.js                       22.9kb
+  dist/public/assets/index-ICHUM7FB.css                         18.5kb
+  dist/public/assets/workspace-XDV5ENCE.js                      13.7kb
+  dist/public/assets/public-3M7VKUE3.js                          8.1kb
+  dist/public/assets/auth-6L22CNDV.js                            4.0kb
+
+⚡ Done in 2449ms
+
+> vic-platform-hostinger@5.0.0 test
+> node --test tests/*.test.js
+
+✔ Eight roles, access boundaries, restart, expiration, recovery and logout (17382.365321ms)
+ℹ 244 HTTP checks through the scenario client, plus 8 parallel capacity rejections and health checks
+✔ Migration preserves business rows, quarantines legacy demo and rolls back duplicates (393.172348ms)
+✔ Production bundle startup, safe defaults, scope, headers and database readiness (1748.975085ms)
+✔ Provider setup generates authorization URLs and rejects unbound callbacks offline (869.233418ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 21624.075645

@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VIC | Screen comparisons</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        font-family: system-ui, sans-serif;
+        color: #191a20;
+        background: #f6f7fa;
+        line-height: 1.5;
+      }
+      header {
+        background: white;
+        border-bottom: 1px solid #dddfe5;
+      }
+      .wrap {
+        max-width: 1600px;
+        padding: 1.3rem clamp(16px, 4vw, 70px);
+        margin: auto;
+      }
+      h1 {
+        letter-spacing: -0.045em;
+        font-size: clamp(1.8rem, 4vw, 2.7rem);
+        line-height: 1.15;
+        margin: 0.5rem 0;
+      }
+      h2 {
+        letter-spacing: -0.04em;
+        margin: 0 0 0.25rem;
+      }
+      p {
+        color: #555c6a;
+        margin: 0.35rem 0;
+        max-width: 80ch;
+      }
+      strong {
+        color: #bd1521;
+      }
+      .options,
+      .group,
+      figcaption {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .options,
+      figcaption {
+        justify-content: space-between;
+      }
+      select,
+      button {
+        font: inherit;
+        border-radius: 9px;
+        padding: 0.7rem 1rem;
+        background: white;
+        color: inherit;
+        border: 1px solid #bfc5d1;
+        cursor: pointer;
+      }
+      button[aria-pressed="true"] {
+        background: #202127;
+        color: white;
+        border-color: #202127;
+      }
+      .group {
+        gap: 0.45rem;
+      }
+      :focus-visible {
+        outline: 3px solid #c81629;
+        outline-offset: 3px;
+      }
+      .screens {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(14px, 2vw, 32px);
+        margin: 1.2rem auto;
+      }
+      .screens.phone {
+        max-width: 760px;
+      }
+      figure {
+        margin: 0;
+        min-width: 0;
+      }
+      figcaption {
+        margin: 0.5rem 0;
+        font-weight: 650;
+        gap: 6px;
+      }
+      a {
+        color: #b01523;
+      }
+      img {
+        display: block;
+        width: 100%;
+        border: 1px solid #dddfe6;
+        border-radius: 12px;
+        background: white;
+      }
+      .badge {
+        font-size: 0.78rem;
+        border: 1px solid #d8dce6;
+        color: #4f5765;
+        border-radius: 12px;
+        padding: 0.1rem 0.5rem;
+      }
+      .hint {
+        font-size: 0.9rem;
+      }
+      @media (max-width: 720px) {
+        .screens {
+          grid-template-columns: 100%;
+        }
+        .screens.phone {
+          max-width: 360px;
+        }
+        .options {
+          gap: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <strong>VIC &nbsp; / &nbsp; RELEASE 5.0</strong>
+        <h1>Before and after</h1>
+        <p>
+          Compare the original site and the updated build at the same browser
+          width. The accounts, ventures and amounts in these screenshots come
+          from isolated tests.
+        </p>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="options">
+        <div class="group">
+          <label for="role">View</label
+          ><select id="role">
+            <option value="startup_founder">Startup founder</option>
+            <option value="home">Homepage</option>
+            <option value="mentor">Mentor</option>
+            <option value="investor">Investor</option>
+            <option value="researcher">Researcher</option>
+            <option value="industry">Industry partner</option>
+            <option value="evaluator">Evaluator</option>
+            <option value="institutional_head">Institutional head</option>
+            <option value="admin">Administrator</option>
+          </select>
+        </div>
+        <div class="group" aria-label="Viewport" role="group">
+          <button aria-pressed="true" data-width="360">Mobile · 360 px</button>
+          <button aria-pressed="false" data-width="1440">
+            Desktop · 1440 px
+          </button>
+        </div>
+      </div>
+      <section aria-live="polite" class="screens phone">
+        <figure>
+          <figcaption>Before <span class="badge">Original</span></figcaption>
+          <a href="before/startup_founder-360.png"
+            ><img
+              src="before/startup_founder-360.png"
+              alt="Original founder workspace on mobile"
+          /></a>
+        </figure>
+        <figure>
+          <figcaption>
+            <strong>After</strong> <span class="badge">VIC 5.0</span>
+          </figcaption>
+          <a href="after/startup_founder-360.png"
+            ><img
+              src="after/startup_founder-360.png"
+              alt="Updated founder workspace on mobile"
+          /></a>
+        </figure>
+      </section>
+      <p class="hint">
+        Open either image for its original size. The screenshots show the first
+        viewport. Differences in records reflect the separate test databases.
+      </p>
+    </main>
+    <script>
+      const role = document.getElementById("role"),
+        buttons = document.querySelectorAll("button[data-width]");
+      let width = "360";
+      function change() {
+        document
+          .querySelector(".screens")
+          .classList.toggle("phone", width === "360");
+        buttons.forEach((b) =>
+          b.setAttribute("aria-pressed", String(b.dataset.width === width)),
+        );
+        document.querySelectorAll("figure img").forEach((image, i) => {
+          const version = i ? "after" : "before",
+            src = version + "/" + role.value + "-" + width + ".png";
+          image.closest("a").href = src;
+          image.alt =
+            role.selectedOptions[0].textContent +
+            ", " +
+            version +
+            ", " +
+            width +
+            " pixels";
+          image.src = src;
+        });
+      }
+      role.onchange = change;
+      buttons.forEach(
+        (b) =>
+          (b.onclick = () => {
+            width = b.dataset.width;
+            change();
+          }),
+      );
+      change();
+    </script>
+  </body>
+</html>

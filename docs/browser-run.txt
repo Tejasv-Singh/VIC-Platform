@@ -1,0 +1,11 @@
+[VIC] Listening on port 55491
+Fixture HTTP checks: 188
+Browser startup_founder
+Browser investor
+Browser mentor
+Browser researcher
+Browser industry
+Browser evaluator
+Browser institutional_head
+Browser admin
+Passed 152 navigation checks and 28 axe scans

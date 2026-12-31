@@ -1,0 +1,16 @@
+> vic-platform-hostinger@5.0.0 test
+> node --test tests/*.test.js
+
+✔ Eight roles, access boundaries, restart, expiration, recovery and logout (17382.365321ms)
+ℹ 244 HTTP checks through the scenario client, plus 8 parallel capacity rejections and health checks
+✔ Migration preserves business rows, quarantines legacy demo and rolls back duplicates (393.172348ms)
+✔ Production bundle startup, safe defaults, scope, headers and database readiness (1748.975085ms)
+✔ Provider setup generates authorization URLs and rejects unbound callbacks offline (869.233418ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 21624.075645

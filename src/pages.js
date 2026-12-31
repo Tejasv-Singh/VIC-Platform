@@ -1,0 +1,30 @@
+"use strict";
+// Keep legacy deep links available after the frontend upgrade.
+const old = {
+  startup: "startup",
+  "startups-list": "startups",
+  investors: "investors",
+  mentors: "mentors",
+  funding: "funding",
+  services: "services",
+  events: "events",
+  courses: "courses",
+  assessment: "assessments",
+  assessments: "assessments",
+  admin: "members",
+  resources: "resources",
+  problems: "problems",
+  community: "community",
+  technologies: "technologies",
+  dataroom: "dataroom",
+  sessions: "sessions",
+  deals: "deals",
+  researchers: "researchers",
+  "platform/programs": "programs",
+  "platform/services": "services",
+  "platform/services-admin": "services",
+  "mentor-profile": "profile",
+  "researcher-profile": "profile",
+  audit: "audit",
+};
+module.exports = { old };
